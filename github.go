@@ -28,18 +28,32 @@ func printEvents(events []Event){
     }
 	}
 
+	fmt.Println("Output:")
   for repoName, count := range pushCount {
-    fmt.Println("Hat", count, "commits gepusht in", repoName)
+    fmt.Println("- Hat", count, "commit/s gepusht in", repoName)
   }
 
 	for _, event := range events {
+		message := ""
 		switch event.Type {
+		case "PushEvent":
+
 		case "CreateEvent":
-			fmt.Println("Hat das Repo erstellt " + event.Repo.Name)
+			message = "Hat das Repo erstellt " + event.Repo.Name
 		case "WatchEvent":
-  	  fmt.Println("Hat das Repo gestarrt", event.Repo.Name)
+  	  message = "Hat das Repo gestarrt " + event.Repo.Name
+		case "IssuesEvent":
+			message = "Hat ein Issue geöffnet in " + event.Repo.Name
+		case "IssueCommentEvent":
+			message = "Hat ein Issue kommentiert in " + event.Repo.Name
+		case "PullRequestEvent":
+			message = "Hat einen Pull Request erstellt in " + event.Repo.Name
+		case "DeleteEvent":
+			message = "Hat einen Branch/Tag gelöscht in" + event.Repo.Name
 		default:
-			fmt.Println("Penis")
+		}
+		if message != ""{
+			fmt.Println("-", message)
 		}
 	}
 }
