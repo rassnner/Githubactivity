@@ -28,12 +28,16 @@ func printEvents(events []Event){
     }
 	}
 
+  for repoName, count := range pushCount {
+    fmt.Println("Hat", count, "commits gepusht in", repoName)
+  }
+
 	for _, event := range events {
 		switch event.Type {
-		case "PushEvent":
-			fmt.Println("Hat in das Repo" ,len(pushCount), " gepusht " + event.Repo.Name)
 		case "CreateEvent":
 			fmt.Println("Hat das Repo erstellt " + event.Repo.Name)
+		case "WatchEvent":
+  	  fmt.Println("Hat das Repo gestarrt", event.Repo.Name)
 		default:
 			fmt.Println("Penis")
 		}
