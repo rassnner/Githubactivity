@@ -22,7 +22,10 @@ func main() {
 	}
 	defer resp.Body.Close()
 
-	fmt.Println("Response status:", resp.Body)
+	if resp.StatusCode != 200{
+		fmt.Println("Username fehler, überprüfe ob es der richtige war")
+		os.Exit(1)
+	}
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
@@ -37,14 +40,5 @@ func main() {
 		os.Exit(1)
 	}
 
-	for _, event := range events {
-		switch event.Type {
-		case "PushEvent":
-			fmt.Println("Hat in das Repo gepusht " + event.Repo.Name)
-		case "CreateEvent":
-			fmt.Println("Hat das Repo erstellt " + event.Repo.Name)
-		default:
-			fmt.Println("Penis")
-		}
-	}
+	printEvents(events)
 }
